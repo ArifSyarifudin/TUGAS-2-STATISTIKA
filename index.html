@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tugas Individu Statistika - Kelas 8</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; color: #333; }
+        .container { max-width: 850px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #2c3e50; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #7f8c8d; margin-bottom: 15px; }
+        .timer { text-align: center; font-size: 1.3em; color: #e74c3c; font-weight: bold; margin: 15px 0; padding: 10px; background: #fdf2f2; border-radius: 6px; }
+        .form-group { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; }
+        input[type="text"], select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 1em; }
+        .question-block { margin: 20px 0; padding: 15px; background: #f8f9fa; border-left: 4px solid #3498db; border-radius: 6px; }
+        .indicator { font-size: 0.9em; color: #2980b9; margin-bottom: 8px; font-weight: bold; }
+        .options { margin-top: 10px; }
+        .options label { display: block; padding: 6px 0; cursor: pointer; font-weight: normal; }
+        .options input { margin-right: 8px; }
+        .essay { background: #e8f5e9; border-left-color: #27ae60; }
+        .navigation { display: flex; justify-content: space-between; margin-top: 25px; }
+        .btn { padding: 12px 20px; background: #3498db; color: white; border: none; cursor: pointer; border-radius: 6px; font-size: 1em; transition: background 0.2s; }
+        .btn:hover { background: #2980b9; }
+        .btn:disabled { background: #bdc3c7; cursor: not-allowed; }
+        #submitBtn { width: 100%; margin-top: 20px; background: #27ae60; }
+        #submitBtn:hover { background: #219653; }
+        .message { text-align: center; margin-top: 15px; font-weight: bold; display: none; }
+        .success { color: #27ae60; }
+        .error { color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 TUGAS INDIVIDU STATISTIKA - KELAS 8</h1>
+        <p class="subtitle">Jawab soal satu per satu dengan teliti</p>
+        <div class="timer">⏱️ Sisa Waktu: <span id="timer">60:00</span></div>
+
+        <form id="quizForm">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama" required placeholder="Masukkan nama lengkap">
+            </div>
+            <div class="form-group">
+                <label for="nis">Nomor Induk Siswa (NIS)</label>
+                <input type="text" id="nis" name="nis" required placeholder="Masukkan NIS">
+            </div>
+            <div class="form-group">
+                <label for="kelas">Kelas</label>
+                <select id="kelas" name="kelas" required>
+                    <option value="">-- Pilih Kelas --</option>
+                    <option value="8A">8A</option>
+                    <option value="8B">8B</option>
+                    <option value="8C">8C</option>
+                    <option value="8D">8D</option>
+                    <option value="8E">8E</option>
+                </select>
+            </div>
+
+            <!-- Soal 1-32 -->
+            <div id="soal-container">
+                <div class="question-block" data-soal="1">
+                    <div class="indicator">📌 Indikator 1: Memahami Populasi</div>
+                    <p><strong>1.</strong> Populasi dalam statistika adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="A" required> A. Sebagian dari objek yang diteliti</label>
+                        <label><input type="radio" name="q1" value="B"> B. Seluruh objek yang menjadi sumber data penelitian</label>
+                        <label><input type="radio" name="q1" value="C"> C. Data yang telah diolah</label>
+                        <label><input type="radio" name="q1" value="D"> D. Hasil dari penelitian</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="2">
+                    <div class="indicator">📌 Indikator 1: Memahami Populasi</div>
+                    <p><strong>2.</strong> Seorang peneliti ingin mengetahui tinggi badan siswa kelas 8 di SMP Negeri 1. Populasi dari penelitian tersebut adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="A" required> A. Beberapa siswa kelas 8</label>
+                        <label><input type="radio" name="q2" value="B"> B. Semua siswa kelas 8 di SMP Negeri 1</label>
+                        <label><input type="radio" name="q2" value="C"> C. Guru di SMP Negeri 1</label>
+                        <label><input type="radio" name="q2" value="D"> D. Kepala sekolah</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="3">
+                    <div class="indicator">📌 Indikator 1: Memahami Populasi</div>
+                    <p><strong>3.</strong> Ciri-ciri populasi dalam statistika adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="A" required> A. Hanya sebagian kecil dari objek penelitian</label>
+                        <label><input type="radio" name="q3" value="B"> B. Selalu berupa bilangan bulat</label>
+                        <label><input type="radio" name="q3" value="C"> C. Merupakan seluruh objek atau individu yang diteliti</label>
+                        <label><input type="radio" name="q3" value="D"> D. Hanya dapat diambil dari satu orang saja</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="4">
+                    <div class="indicator">📌 Indikator 2: Memahami tentang Data</div>
+                    <p><strong>4.</strong> Data dalam statistika adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="A" required> A. Kumpulan informasi atau fakta yang diperoleh dari hasil pengamatan</label>
+                        <label><input type="radio" name="q4" value="B"> B. Hasil perhitungan matematika</label>
+                        <label><input type="radio" name="q4" value="C"> C. Kesimpulan dari penelitian</label>
+                        <label><input type="radio" name="q4" value="D"> D. Gambar dari objek penelitian</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="5">
+                    <div class="indicator">📌 Indikator 2: Memahami tentang Data</div>
+                    <p><strong>5.</strong> Nilai ujian matematika siswa-siswi kelas 8 merupakan contoh data...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="A" required> A. Kualitatif</label>
+                        <label><input type="radio" name="q5" value="B"> B. Kuantitatif</label>
+                        <label><input type="radio" name="q5" value="C"> C. Abstrak</label>
+                        <label><input type="radio" name="q5" value="D"> D. Nominal</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="6">
+                    <div class="indicator">📌 Indikator 2: Memahami tentang Data</div>
+                    <p><strong>6.</strong> Warna kesukaan siswa dalam sebuah kelas merupakan contoh data...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="A" required> A. Kuantitatif</label>
+                        <label><input type="radio" name="q6" value="B"> B. Numerik</label>
+                        <label><input type="radio" name="q6" value="C"> C. Kualitatif</label>
+                        <label><input type="radio" name="q6" value="D"> D. Statistik</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="7">
+                    <div class="indicator">📌 Indikator 3: Sampel & Ruang Sampel</div>
+                    <p><strong>7.</strong> Sampel adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="A" required> A. Seluruh objek yang diteliti</label>
+                        <label><input type="radio" name="q7" value="B"> B. Bagian dari populasi yang mewakili seluruh populasi</label>
+                        <label><input type="radio" name="q7" value="C"> C. Hasil akhir dari penelitian</label>
+                        <label><input type="radio" name="q7" value="D"> D. Data yang tidak akurat</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="8">
+                    <div class="indicator">📌 Indikator 3: Sampel & Ruang Sampel</div>
+                    <p><strong>8.</strong> Ruang sampel dari pelemparan sebuah dadu adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="A" required> A. {1, 2, 3}</label>
+                        <label><input type="radio" name="q8" value="B"> B. {1, 2, 3, 4, 5, 6}</label>
+                        <label><input type="radio" name="q8" value="C"> C. {2, 4, 6}</label>
+                        <label><input type="radio" name="q8" value="D"> D. {1, 3, 5}</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="9">
+                    <div class="indicator">📌 Indikator 3: Sampel & Ruang Sampel</div>
+                    <p><strong>9.</strong> Jika populasi adalah 1000 siswa dan peneliti mengambil 100 siswa secara acak, maka 100 siswa tersebut disebut...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="A" required> A. Populasi</label>
+                        <label><input type="radio" name="q9" value="B"> B. Data</label>
+                        <label><input type="radio" name="q9" value="C"> C. Sampel</label>
+                        <label><input type="radio" name="q9" value="D"> D. Variabel</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="10">
+                    <div class="indicator">📌 Indikator 4: Mean, Median, Modus</div>
+                    <p><strong>10.</strong> Mean dari sekumpulan data adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="A" required> A. Nilai tengah dari data yang telah diurutkan</label>
+                        <label><input type="radio" name="q10" value="B"> B. Nilai yang paling sering muncul</label>
+                        <label><input type="radio" name="q10" value="C"> C. Rata-rata hitung dari seluruh data</label>
+                        <label><input type="radio" name="q10" value="D"> D. Selisih nilai terbesar dan terkecil</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="11">
+                    <div class="indicator">📌 Indikator 4: Mean, Median, Modus</div>
+                    <p><strong>11.</strong> Median dari sekumpulan data adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q11" value="A" required> A. Rata-rata seluruh data</label>
+                        <label><input type="radio" name="q11" value="B"> B. Nilai tengah setelah data diurutkan</label>
+                        <label><input type="radio" name="q11" value="C"> C. Nilai yang paling sering muncul</label>
+                        <label><input type="radio" name="q11" value="D"> D. Nilai terbesar dalam data</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="12">
+                    <div class="indicator">📌 Indikator 4: Mean, Median, Modus</div>
+                    <p><strong>12.</strong> Modus dari sekumpulan data adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q12" value="A" required> A. Nilai rata-rata data</label>
+                        <label><input type="radio" name="q12" value="B"> B. Nilai tengah data</label>
+                        <label><input type="radio" name="q12" value="C"> C. Nilai yang paling sering muncul</label>
+                        <label><input type="radio" name="q12" value="D"> D. Jumlah seluruh data</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="13">
+                    <div class="indicator">📌 Indikator 5: Menentukan Modus</div>
+                    <p><strong>13.</strong> Modus dari 3, 5, 7, 5, 8, 5, 9 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q13" value="A" required> A. 3</label>
+                        <label><input type="radio" name="q13" value="B"> B. 5</label>
+                        <label><input type="radio" name="q13" value="C"> C. 7</label>
+                        <label><input type="radio" name="q13" value="D"> D. 9</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="14">
+                    <div class="indicator">📌 Indikator 5: Menentukan Modus</div>
+                    <p><strong>14.</strong> Modus dari 10, 12, 14, 12, 16, 14, 12, 18 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q14" value="A" required> A. 10</label>
+                        <label><input type="radio" name="q14" value="B"> B. 12</label>
+                        <label><input type="radio" name="q14" value="C"> C. 14</label>
+                        <label><input type="radio" name="q14" value="D"> D. 16</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="15">
+                    <div class="indicator">📌 Indikator 5: Menentukan Modus</div>
+                    <p><strong>15.</strong> Modus dari 45, 50, 55, 50, 60, 55, 50, 65 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q15" value="A" required> A. 45</label>
+                        <label><input type="radio" name="q15" value="B"> B. 50</label>
+                        <label><input type="radio" name="q15" value="C"> C. 55</label>
+                        <label><input type="radio" name="q15" value="D"> D. 60</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="16">
+                    <div class="indicator">📌 Indikator 6: Menentukan Mean</div>
+                    <p><strong>16.</strong> Mean dari 4, 6, 8, 10, 12 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q16" value="A" required> A. 6</label>
+                        <label><input type="radio" name="q16" value="B"> B. 7</label>
+                        <label><input type="radio" name="q16" value="C"> C. 8</label>
+                        <label><input type="radio" name="q16" value="D"> D. 9</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="17">
+                    <div class="indicator">📌 Indikator 6: Menentukan Mean</div>
+                    <p><strong>17.</strong> Mean dari 5, 7, 9, 11, 13, 15 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q17" value="A" required> A. 9</label>
+                        <label><input type="radio" name="q17" value="B"> B. 10</label>
+                        <label><input type="radio" name="q17" value="C"> C. 11</label>
+                        <label><input type="radio" name="q17" value="D"> D. 12</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="18">
+                    <div class="indicator">📌 Indikator 6: Menentukan Mean</div>
+                    <p><strong>18.</strong> Mean dari 20, 25, 30, 35, 40 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q18" value="A" required> A. 28</label>
+                        <label><input type="radio" name="q18" value="B"> B. 30</label>
+                        <label><input type="radio" name="q18" value="C"> C. 32</label>
+                        <label><input type="radio" name="q18" value="D"> D. 34</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="19">
+                    <div class="indicator">📌 Indikator 7: Median (Data Ganjil)</div>
+                    <p><strong>19.</strong> Median dari 3, 5, 7, 9, 11 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q19" value="A" required> A. 5</label>
+                        <label><input type="radio" name="q19" value="B"> B. 7</label>
+                        <label><input type="radio" name="q19" value="C"> C. 9</label>
+                        <label><input type="radio" name="q19" value="D"> D. 3</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="20">
+                    <div class="indicator">📌 Indikator 7: Median (Data Ganjil)</div>
+                    <p><strong>20.</strong> Median dari 10, 15, 20, 25, 30, 35, 40 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q20" value="A" required> A. 20</label>
+                        <label><input type="radio" name="q20" value="B"> B. 25</label>
+                        <label><input type="radio" name="q20" value="C"> C. 30</label>
+                        <label><input type="radio" name="q20" value="D"> D. 15</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="21">
+                    <div class="indicator">📌 Indikator 7: Median (Data Ganjil)</div>
+                    <p><strong>21.</strong> Median dari 2, 4, 6, 8, 10, 12, 14 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q21" value="A" required> A. 6</label>
+                        <label><input type="radio" name="q21" value="B"> B. 8</label>
+                        <label><input type="radio" name="q21" value="C"> C. 10</label>
+                        <label><input type="radio" name="q21" value="D"> D. 4</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="22">
+                    <div class="indicator">📌 Indikator 8: Median (Data Genap)</div>
+                    <p><strong>22.</strong> Median dari 4, 6, 8, 10 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q22" value="A" required> A. 6</label>
+                        <label><input type="radio" name="q22" value="B"> B. 7</label>
+                        <label><input type="radio" name="q22" value="C"> C. 8</label>
+                        <label><input type="radio" name="q22" value="D"> D. 9</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="23">
+                    <div class="indicator">📌 Indikator 8: Median (Data Genap)</div>
+                    <p><strong>23.</strong> Median dari 3, 5, 7, 9, 11, 13 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q23" value="A" required> A. 7</label>
+                        <label><input type="radio" name="q23" value="B"> B. 8</label>
+                        <label><input type="radio" name="q23" value="C"> C. 9</label>
+                        <label><input type="radio" name="q23" value="D"> D. 10</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="24">
+                    <div class="indicator">📌 Indikator 8: Median (Data Genap)</div>
+                    <p><strong>24.</strong> Median dari 10, 20, 30, 40, 50, 60 adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q24" value="A" required> A. 30</label>
+                        <label><input type="radio" name="q24" value="B"> B. 35</label>
+                        <label><input type="radio" name="q24" value="C"> C. 40</label>
+                        <label><input type="radio" name="q24" value="D"> D. 25</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="25">
+                    <div class="indicator">📌 Indikator 9: Cari Data dari Mean</div>
+                    <p><strong>25.</strong> Mean dari data 5, 8, x, 10, 12 adalah 9. Nilai x adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q25" value="A" required> A. 7</label>
+                        <label><input type="radio" name="q25" value="B"> B. 8</label>
+                        <label><input type="radio" name="q25" value="C"> C. 10</label>
+                        <label><input type="radio" name="q25" value="D"> D. 15</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="26">
+                    <div class="indicator">📌 Indikator 9: Cari Data dari Mean</div>
+                    <p><strong>26.</strong> Mean dari data 3, 7, 9, x adalah 8. Nilai x adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q26" value="A" required> A. 11</label>
+                        <label><input type="radio" name="q26" value="B"> B. 12</label>
+                        <label><input type="radio" name="q26" value="C"> C. 13</label>
+                        <label><input type="radio" name="q26" value="D"> D. 14</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="27">
+                    <div class="indicator">📌 Indikator 9: Cari Data dari Mean</div>
+                    <p><strong>27.</strong> Mean dari data 6, 10, 14, x, 20 adalah 14. Nilai x adalah...</p>
+                    <div class="options">
+                        <label><input type="radio" name="q27" value="A" required> A. 16</label>
+                        <label><input type="radio" name="q27" value="B"> B. 18</label>
+                        <label><input type="radio" name="q27" value="C"> C. 20</label>
+                        <label><input type="radio" name="q27" value="D"> D. 22</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="28">
+                    <div class="indicator">📌 Indikator 10: Data Tambahan Mean</div>
+                    <p><strong>28.</strong> Data: 5, 8, 11, 14. Berapa nilai data tambahan agar mean menjadi 10?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q28" value="A" required> A. 10</label>
+                        <label><input type="radio" name="q28" value="B"> B. 11</label>
+                        <label><input type="radio" name="q28" value="C"> C. 12</label>
+                        <label><input type="radio" name="q28" value="D"> D. 13</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="29">
+                    <div class="indicator">📌 Indikator 10: Data Tambahan Mean</div>
+                    <p><strong>29.</strong> Data: 6, 9, 12. Berapa nilai data tambahan agar mean menjadi 10?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q29" value="A" required> A. 11</label>
+                        <label><input type="radio" name="q29" value="B"> B. 12</label>
+                        <label><input type="radio" name="q29" value="C"> C. 13</label>
+                        <label><input type="radio" name="q29" value="D"> D. 14</label>
+                    </div>
+                </div>
+                <div class="question-block" data-soal="30">
+                    <div class="indicator">📌 Indikator 10: Data Tambahan Mean</div>
+                    <p><strong>30.</strong> Data: 3, 5, 7, 9. Berapa nilai data tambahan agar mean menjadi 8?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q30" value="A" required> A. 14</label>
+                        <label><input type="radio" name="q30" value="B"> B. 15</label>
+                        <label><input type="radio" name="q30" value="C"> C. 16</label>
+                        <label><input type="radio" name="q30" value="D"> D. 17</label>
+                    </div>
+                </div>
+
+                <!-- Soal Uraian -->
+                <div class="question-block essay" data-soal="31">
+                    <div class="indicator">📝 Soal Uraian 1</div>
+                    <p>Seorang guru mencatat nilai ulangan matematika 10 siswa sebagai berikut: 65, 70, 75, 70, 80, 85, 70, 90, 75, 60.<br>
+                    a) Tentukan mean, median, dan modus dari data tersebut!<br>
+                    b) Jelaskan apa yang dapat kamu simpulkan dari ketiga nilai pusat tersebut mengenai kemampuan siswa!</p>
+                    <textarea name="uraian1" rows="5" style="width:100%; padding:10px; margin-top:10px; border-radius:6px; border:1px solid #ccc;" required placeholder="Tulis jawaban di sini..."></textarea>
+                </div>
+                <div class="question-block essay" data-soal="32">
+                    <div class="indicator">📝 Soal Uraian 2</div>
+                    <p>Data tinggi badan (cm) dari 8 siswa kelas 8: 150, 155, 148, 160, 152, 155, 158, 155.<br>
+                    a) Hitunglah mean, median, dan modus!<br>
+                    b) Jika Andi (165 cm) bergabung, bagaimana pengaruhnya terhadap mean, median, dan modus? Jelaskan!</p>
+                    <textarea name="uraian2" rows="5" style="width:100%; padding:10px; margin-top:10px; border-radius:6px; border:1px solid #ccc;" required placeholder="Tulis jawaban di sini..."></textarea>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button type="button" class="btn" id="prevBtn">← Sebelumnya</button>
+                <button type="button" class="btn" id="nextBtn">Selanjutnya →</button>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">📤 Kumpulkan Jawaban</button>
+            <div class="message" id="responseMsg"></div>
+        </form>
+    </div>
+
+    <script>
+        // Timer 60 menit
+        let timeLeft = 60 * 60;
+        const timerDisplay = document.getElementById('timer');
+        const timerInterval = setInterval(() => {
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timerDisplay.textContent = "00:00";
+                alert("⏰ Waktu habis! Jawaban akan otomatis dikirim.");
+                document.getElementById('quizForm').submit();
+                return;
+            }
+            const m = Math.floor(timeLeft / 60);
+            const s = timeLeft % 60;
+            timerDisplay.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            timeLeft--;
+        }, 1000);
+
+        // Navigasi sederhana (scroll ke soal berikutnya/sebelumnya)
+        let currentSoal = 1;
+        const soalBlocks = document.querySelectorAll('.question-block');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+
+        function showSoal(n) {
+            soalBlocks.forEach((block, index) => {
+                block.style.display = (index + 1 === n) ? 'block' : 'none';
+            });
+            currentSoal = n;
+            prevBtn.disabled = n === 1;
+            nextBtn.style.display = n === soalBlocks.length ? 'none' : 'inline-block';
+        }
+
+        nextBtn.addEventListener('click', () => showSoal(currentSoal + 1));
+        prevBtn.addEventListener('click', () => showSoal(currentSoal - 1));
+
+        // Inisialisasi tampilan soal pertama
+        showSoal(1);
+
+        // Handle submit
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const msg = document.getElementById('responseMsg');
+            
+            btn.disabled = true;
+            btn.textContent = 'Mengirim jawaban...';
+            msg.style.display = 'none';
+
+            // Simulasi pengiriman (ganti dengan fetch/AJAX ke backend Anda)
+            setTimeout(() => {
+                msg.textContent = '✅ Jawaban berhasil dikirim! Terima kasih telah mengerjakan.';
+                msg.className = 'message success';
+                msg.style.display = 'block';
+                btn.textContent = '📤 Terkirim';
+                // Optional: disable form after submit
+                // this.reset();
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
